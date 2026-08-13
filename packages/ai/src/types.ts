@@ -73,11 +73,11 @@ export type KnownProvider =
 	| "xiaomi-token-plan-cn"
 	| "xiaomi-token-plan-ams"
 	| "xiaomi-token-plan-sgp";
-export type ProviderId = KnownProvider | string;
+export type ProviderId = KnownProvider | (string & {});
 
 export type KnownImagesProvider = "openrouter";
 
-export type ImagesProviderId = KnownImagesProvider | string;
+export type ImagesProviderId = KnownImagesProvider | (string & {});
 
 export type ThinkingLevel = "minimal" | "low" | "medium" | "high" | "xhigh" | "max";
 export type ModelThinkingLevel = "off" | ThinkingLevel;
