@@ -43,7 +43,7 @@ export interface FauxModelDefinition {
 	reasoning?: boolean;
 	input?: ("text" | "image")[];
 	cost?: { input: number; output: number; cacheRead: number; cacheWrite: number };
-	contextWindow?: number;
+	contextWindow?: number;  // contextWindow用来计算是否需要压缩
 	maxTokens?: number;
 }
 
@@ -96,12 +96,11 @@ export function fauxAssistantMessage(
 		responseId: options.responseId,
 		timestamp: options.timestamp ?? Date.now(),
 	};
-}
-
+}// 第二段  ==== start ===
 export interface FauxProviderState {
-	callCount: number;
-	deferredFetchCount: number;
-	cancelledDeferred: DeferredHandle[];
+	callCount: number;  //循环跑了几轮
+	deferredFetchCount: number; // 延迟响应被轮询了几次
+	cancelledDeferred: DeferredHandle[]; //哪些handle被取消了
 }
 
 export type FauxResponseFactory = (
